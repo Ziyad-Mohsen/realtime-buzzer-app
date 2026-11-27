@@ -1,0 +1,28 @@
+.teamsColumn {
+  flex: 1;
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.teamsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.teamCard {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 1rem;
+  border-radius: 12px;
+  border-left: 5px solid var(--team-color);
+  box-shadow: var(--shadow);
+}
+
+.noPlayers {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}

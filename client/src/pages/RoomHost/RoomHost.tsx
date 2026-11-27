@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { socket } from "../../lib/socket";
-import CreateTeamForm from "../../components/CreateTeamForm/CreateTeamForm";
 import { Player, Room } from "../../../../server/types";
 import toast from "react-hot-toast";
 import PlayerCard from "../../components/PlayerCard/PlayerCard";
@@ -10,6 +9,7 @@ import { useControlsKeys } from "../../hooks/useControlsKeys";
 import { KEYBOARD_SHORTCUTS } from "../../constants";
 import styles from "./RoomHost.module.css";
 import ToggleKbdButton from "../../components/ToggleKbdButton/ToggleKbdButton";
+import Teams from "../../components/Teams/Teams";
 
 export default function RoomHost() {
   const { roomCode } = useParams();
@@ -135,10 +135,9 @@ export default function RoomHost() {
     return <div>Loading...</div>;
   }
 
-  const players = Object.values(roomState.players);
-  const teams = getTeams(roomState);
-
-  console.log(teams);
+  const players = Object.values(roomState.players).filter(
+    (player) => !player.team,
+  );
 
   return (
     <>
@@ -187,19 +186,21 @@ export default function RoomHost() {
           </div>
         )}
 
-        <CreateTeamForm roomCode={roomCode as string} />
-
         <div className={styles.sectionsWrapper}>
-          <h2 className={styles.sectionTitle}>Players & Teams</h2>
-
-          <div className="flex-col">
-            {players.map((player) => (
-              <PlayerCard
-                key={player.id}
-                player={player}
-                roomState={roomState}
-              />
-            ))}
+          <div className={styles.playersAndTeams}>
+            <div className={styles.playersColumn}>
+              <h2>Players</h2>
+              <div className={styles.playersContainer}>
+                {players.map((player) => (
+                  <PlayerCard
+                    key={player.id}
+                    player={player}
+                    roomState={roomState}
+                  />
+                ))}
+              </div>
+            </div>
+            <Teams roomState={roomState} />
           </div>
         </div>
       </div>

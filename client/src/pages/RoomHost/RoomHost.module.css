@@ -13,7 +13,6 @@
   margin-top: 1.5rem;
 }
 
-
 .headerRow {
   margin-top: 2rem;
 }
@@ -39,6 +38,9 @@
 }
 
 .winnerBanner {
+  position: sticky;
+  top: 1rem;
+  z-index: 10;
   background: linear-gradient(135deg, var(--warning), #fbbf24);
   color: #78350f;
   border-radius: 16px;
@@ -74,10 +76,19 @@
   box-shadow: none;
 }
 
+.resetButton:hover {
+  background: #92400e;
+  color: #fef3c7;
+}
+
 .waitingCard {
+  position: sticky;
+  top: 1rem;
+  z-index: 10;
   max-width: 100%;
   margin: 2rem 0;
   padding: 3rem;
+  box-shadow: var(--shadow);
 }
 
 .waitingTitle {
@@ -91,4 +102,24 @@
 
 .sectionTitle {
   margin-bottom: 1.5rem;
+}
+
+.playersAndTeams {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.playersColumn {
+  flex: 0.7;
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 1rem;
+  border-radius: var(--radius);
+}
+
+.playersContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
